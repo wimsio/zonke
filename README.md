@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./images/home.png" alt="Coxy Plutus Studio" >
+</p>
+
 # Zonke Native
 
 **Global talent and work.**

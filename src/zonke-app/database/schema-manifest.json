@@ -1,0 +1,2256 @@
+{
+  "admin_access": {
+    "columns": {
+      "access_role": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "changed_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "CASCADE",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "user_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "attachment_checks": {
+    "columns": {
+      "attachment_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "checked_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "scan_status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "attachment_id",
+        "delete": "CASCADE",
+        "ref_column": "id",
+        "table": "attachments"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "attachment_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "attachments": {
+    "columns": {
+      "byte_size": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "media_type": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "original_name": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "owner_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "project_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "sha256": {
+        "auto": false,
+        "nullable": false,
+        "type": "binary",
+        "unsigned": false
+      },
+      "storage_key": {
+        "auto": false,
+        "nullable": false,
+        "type": "char",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "owner_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      },
+      {
+        "column": "project_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "projects"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_attachment": {
+        "columns": [
+          "project_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "owner_id": {
+        "columns": [
+          "owner_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "storage_key": {
+        "columns": [
+          "storage_key"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "audit_events": {
+    "columns": {
+      "actor_id": {
+        "auto": false,
+        "nullable": true,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "event_type": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "resource_id": {
+        "auto": false,
+        "nullable": true,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "resource_type": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "actor_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_audit_actor": {
+        "columns": [
+          "actor_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_audit_event": {
+        "columns": [
+          "event_type",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "auth_tokens": {
+    "columns": {
+      "expires_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "purpose": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "token_hash": {
+        "auto": false,
+        "nullable": false,
+        "type": "binary",
+        "unsigned": false
+      },
+      "used_at": {
+        "auto": false,
+        "nullable": true,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_token_user": {
+        "columns": [
+          "user_id",
+          "purpose",
+          "expires_at"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "token_hash": {
+        "columns": [
+          "token_hash"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "bids": {
+    "columns": {
+      "amount_minor": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "days": {
+        "auto": false,
+        "nullable": false,
+        "type": "smallint",
+        "unsigned": true
+      },
+      "freelancer_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "job_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "proposal": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "shortlisted": {
+        "auto": false,
+        "nullable": false,
+        "type": "tinyint",
+        "unsigned": false
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "job_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "jobs"
+      },
+      {
+        "column": "freelancer_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_bids_job": {
+        "columns": [
+          "job_id",
+          "status",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_bids_user": {
+        "columns": [
+          "freelancer_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "uq_bid": {
+        "columns": [
+          "job_id",
+          "freelancer_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "categories": {
+    "columns": {
+      "active": {
+        "auto": false,
+        "nullable": false,
+        "type": "tinyint",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "name": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "parent_id": {
+        "auto": false,
+        "nullable": true,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "slug": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "parent_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "categories"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_categories": {
+        "columns": [
+          "parent_id",
+          "active",
+          "name"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "slug": {
+        "columns": [
+          "slug"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "content_pages": {
+    "columns": {
+      "body": {
+        "auto": false,
+        "nullable": false,
+        "type": "mediumtext",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "published": {
+        "auto": false,
+        "nullable": false,
+        "type": "tinyint",
+        "unsigned": false
+      },
+      "slug": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "title": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "updated_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "slug": {
+        "columns": [
+          "slug"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "conversations": {
+    "columns": {
+      "blocked_by": {
+        "auto": false,
+        "nullable": true,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "buyer_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "freelancer_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "updated_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "buyer_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      },
+      {
+        "column": "freelancer_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      },
+      {
+        "column": "blocked_by",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "blocked_by": {
+        "columns": [
+          "blocked_by"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_conv_buyer": {
+        "columns": [
+          "buyer_id",
+          "updated_at"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_conv_freelancer": {
+        "columns": [
+          "freelancer_id",
+          "updated_at"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "uq_pair": {
+        "columns": [
+          "buyer_id",
+          "freelancer_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "education": {
+    "columns": {
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "institution": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "period": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "qualification": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_education_user": {
+        "columns": [
+          "user_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "email_outbox": {
+    "columns": {
+      "attempts": {
+        "auto": false,
+        "nullable": false,
+        "type": "int",
+        "unsigned": true
+      },
+      "available_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "body": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "leased_until": {
+        "auto": false,
+        "nullable": true,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "recipient": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "subject": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_outbox": {
+        "columns": [
+          "status",
+          "available_at",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "job_skills": {
+    "columns": {
+      "job_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "skill_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "job_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "jobs"
+      },
+      {
+        "column": "skill_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "skills"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "job_id",
+          "skill_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_job_skill": {
+        "columns": [
+          "skill_id",
+          "job_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "jobs": {
+    "columns": {
+      "budget_minor": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "buyer_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "category_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "currency": {
+        "auto": false,
+        "nullable": false,
+        "type": "char",
+        "unsigned": false
+      },
+      "deadline": {
+        "auto": false,
+        "nullable": true,
+        "type": "date",
+        "unsigned": false
+      },
+      "description": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "title": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "updated_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "buyer_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      },
+      {
+        "column": "category_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "categories"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "category_id": {
+        "columns": [
+          "category_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "ft_jobs": {
+        "columns": [
+          "title",
+          "description"
+        ],
+        "fulltext": true,
+        "unique": false
+      },
+      "idx_jobs_buyer": {
+        "columns": [
+          "buyer_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_jobs_category": {
+        "columns": [
+          "status",
+          "category_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_jobs_public": {
+        "columns": [
+          "status",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "messages": {
+    "columns": {
+      "body": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "conversation_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "read_at": {
+        "auto": false,
+        "nullable": true,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "sender_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "conversation_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "conversations"
+      },
+      {
+        "column": "sender_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_messages": {
+        "columns": [
+          "conversation_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_unread": {
+        "columns": [
+          "conversation_id",
+          "read_at",
+          "sender_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "sender_id": {
+        "columns": [
+          "sender_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "mfa_recovery_codes": {
+    "columns": {
+      "code_hash": {
+        "auto": false,
+        "nullable": false,
+        "type": "binary",
+        "unsigned": false
+      },
+      "used_at": {
+        "auto": false,
+        "nullable": true,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "CASCADE",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "user_id",
+          "code_hash"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "milestones": {
+    "columns": {
+      "amount_minor": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "deadline": {
+        "auto": false,
+        "nullable": true,
+        "type": "date",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "project_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "submission": {
+        "auto": false,
+        "nullable": true,
+        "type": "text",
+        "unsigned": false
+      },
+      "title": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "project_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "projects"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_milestone_project": {
+        "columns": [
+          "project_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "notifications": {
+    "columns": {
+      "body": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "read_at": {
+        "auto": false,
+        "nullable": true,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_notify": {
+        "columns": [
+          "user_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_notify_unread": {
+        "columns": [
+          "user_id",
+          "read_at"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "portfolios": {
+    "columns": {
+      "active": {
+        "auto": false,
+        "nullable": false,
+        "type": "tinyint",
+        "unsigned": false
+      },
+      "description": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "link": {
+        "auto": false,
+        "nullable": true,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "title": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_portfolio_user": {
+        "columns": [
+          "user_id",
+          "active",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "project_disputes": {
+    "columns": {
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "opened_by": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "project_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "reason": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "resolution": {
+        "auto": false,
+        "nullable": true,
+        "type": "text",
+        "unsigned": false
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "project_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "projects"
+      },
+      {
+        "column": "opened_by",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_dispute_status": {
+        "columns": [
+          "status",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "opened_by": {
+        "columns": [
+          "opened_by"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "project_id": {
+        "columns": [
+          "project_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "projects": {
+    "columns": {
+      "amount_minor": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "bid_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "buyer_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "currency": {
+        "auto": false,
+        "nullable": false,
+        "type": "char",
+        "unsigned": false
+      },
+      "freelancer_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "job_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "payment_mode": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "updated_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "job_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "jobs"
+      },
+      {
+        "column": "bid_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "bids"
+      },
+      {
+        "column": "buyer_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      },
+      {
+        "column": "freelancer_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "bid_id": {
+        "columns": [
+          "bid_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_projects_buyer": {
+        "columns": [
+          "buyer_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_projects_freelancer": {
+        "columns": [
+          "freelancer_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "job_id": {
+        "columns": [
+          "job_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "rate_limits": {
+    "columns": {
+      "bucket": {
+        "auto": false,
+        "nullable": false,
+        "type": "char",
+        "unsigned": false
+      },
+      "expires_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "hits": {
+        "auto": false,
+        "nullable": false,
+        "type": "int",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "bucket"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_rate_expiry": {
+        "columns": [
+          "expires_at"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "reviews": {
+    "columns": {
+      "comment": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "project_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "rating": {
+        "auto": false,
+        "nullable": false,
+        "type": "tinyint",
+        "unsigned": true
+      },
+      "reviewer_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "subject_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "project_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "projects"
+      },
+      {
+        "column": "reviewer_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      },
+      {
+        "column": "subject_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_reviews_subject": {
+        "columns": [
+          "subject_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "reviewer_id": {
+        "columns": [
+          "reviewer_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "uq_review": {
+        "columns": [
+          "project_id",
+          "reviewer_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "secure_mail_queue": {
+    "columns": {
+      "attempts": {
+        "auto": false,
+        "nullable": false,
+        "type": "tinyint",
+        "unsigned": true
+      },
+      "available_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "body_box": {
+        "auto": false,
+        "nullable": true,
+        "type": "mediumblob",
+        "unsigned": false
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "expires_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "lease_id": {
+        "auto": false,
+        "nullable": true,
+        "type": "char",
+        "unsigned": false
+      },
+      "leased_until": {
+        "auto": false,
+        "nullable": true,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "recipient": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "result_code": {
+        "auto": false,
+        "nullable": true,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "subject": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_secure_mail_expiry": {
+        "columns": [
+          "expires_at"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_secure_mail_ready": {
+        "columns": [
+          "status",
+          "available_at",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "site_settings": {
+    "columns": {
+      "setting_key": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "setting_value": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "setting_key"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "skills": {
+    "columns": {
+      "active": {
+        "auto": false,
+        "nullable": false,
+        "type": "tinyint",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "name": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "name": {
+        "columns": [
+          "name"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "support_replies": {
+    "columns": {
+      "body": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "sender_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "ticket_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "ticket_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "support_tickets"
+      },
+      {
+        "column": "sender_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_reply": {
+        "columns": [
+          "ticket_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "sender_id": {
+        "columns": [
+          "sender_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "support_tickets": {
+    "columns": {
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "subject": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_ticket_status": {
+        "columns": [
+          "status",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "idx_ticket_user": {
+        "columns": [
+          "user_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "trial_tasks": {
+    "columns": {
+      "bid_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "description": {
+        "auto": false,
+        "nullable": false,
+        "type": "text",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "submission": {
+        "auto": false,
+        "nullable": true,
+        "type": "text",
+        "unsigned": false
+      },
+      "title": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "bid_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "bids"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_task_bid": {
+        "columns": [
+          "bid_id",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "user_mfa": {
+    "columns": {
+      "enabled_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "last_step": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": false
+      },
+      "secret_box": {
+        "auto": false,
+        "nullable": false,
+        "type": "varbinary",
+        "unsigned": false
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "CASCADE",
+        "ref_column": "id",
+        "table": "users"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "user_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  },
+  "user_skills": {
+    "columns": {
+      "skill_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "user_id": {
+        "auto": false,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "user_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "users"
+      },
+      {
+        "column": "skill_id",
+        "delete": "RESTRICT",
+        "ref_column": "id",
+        "table": "skills"
+      }
+    ],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "user_id",
+          "skill_id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_skill_user": {
+        "columns": [
+          "skill_id",
+          "user_id"
+        ],
+        "fulltext": false,
+        "unique": false
+      }
+    }
+  },
+  "users": {
+    "columns": {
+      "bio": {
+        "auto": false,
+        "nullable": true,
+        "type": "text",
+        "unsigned": false
+      },
+      "country": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "created_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "display_name": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "email": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "email_verified_at": {
+        "auto": false,
+        "nullable": true,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "headline": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "id": {
+        "auto": true,
+        "nullable": false,
+        "type": "bigint",
+        "unsigned": true
+      },
+      "password_hash": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      },
+      "role": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "session_version": {
+        "auto": false,
+        "nullable": false,
+        "type": "int",
+        "unsigned": true
+      },
+      "status": {
+        "auto": false,
+        "nullable": false,
+        "type": "enum",
+        "unsigned": false
+      },
+      "updated_at": {
+        "auto": false,
+        "nullable": false,
+        "type": "datetime",
+        "unsigned": false
+      },
+      "username": {
+        "auto": false,
+        "nullable": false,
+        "type": "varchar",
+        "unsigned": false
+      }
+    },
+    "foreign_keys": [],
+    "indexes": {
+      "PRIMARY": {
+        "columns": [
+          "id"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "email": {
+        "columns": [
+          "email"
+        ],
+        "fulltext": false,
+        "unique": true
+      },
+      "idx_role_status": {
+        "columns": [
+          "role",
+          "status",
+          "email_verified_at",
+          "id"
+        ],
+        "fulltext": false,
+        "unique": false
+      },
+      "username": {
+        "columns": [
+          "username"
+        ],
+        "fulltext": false,
+        "unique": true
+      }
+    }
+  }
+}

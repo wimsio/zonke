@@ -1,5 +1,3 @@
-<img alt="image" src="https://github.com/user-attachments/assets/335764ff-5e2a-44f5-b177-4888da61b9d8" />
-
 # Zonke Native
 
 **Global talent and work.**
@@ -18,6 +16,10 @@ Zonke connects buyers who need work done with freelancers who offer professional
 | Licence | [MIT](#licence) |
 
 > **Release scope.** This guide describes the application through v0.7.6.3. The latest ZIP is an incremental patch. Its contents depend on the complete v0.7.6.2 application. The deployed version of zonke.me has not been verified. Hosted card checkout is for staging only.
+
+## Project documents
+
+[Support](SUPPORT.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Maintainers](MAINTAINERS.md) · [Changelog](CHANGELOG.md) · [MIT licence](LICENSE)
 
 ## Table of contents
 
@@ -392,7 +394,7 @@ The original production MFA error remains unconfirmed until its matching server 
 
 Contributors should describe the user-visible problem, affected roles, changed files, database impact and rollback procedure. Include a regression test for the intended action and a denial test for an unauthorized account. Document any new route in the permission map and check both the screen and its data source.
 
-Use synthetic examples and remove personal information before submitting a report. Report sensitive defects privately through the company's contact channel.
+Use synthetic examples and remove personal information before submitting a report. Report sensitive defects privately through [the security reporting process](SECURITY.md).
 
 <a id="company"></a>
 ## 17. 🏢 Company and support
@@ -403,6 +405,8 @@ Use synthetic examples and remove personal information before submitting a repor
 | --- | --- |
 | Company website | [Coxygen Global](https://coxygen.co/) |
 | Marketplace | [Zonke](https://zonke.me/) |
+| Administration and security | [admin@zonke.me](mailto:admin@zonke.me) |
+| Member support email | [support@zonke.me](mailto:support@zonke.me) |
 | Business enquiries | [Contact Zonke](https://zonke.me/?r=contact) |
 | Public help | [Help centre](https://zonke.me/?r=support) |
 | Member support | [Support tickets](https://zonke.me/?r=tickets) |

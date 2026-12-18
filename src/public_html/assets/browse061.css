@@ -1,0 +1,53 @@
+.zb-layout{display:grid;grid-template-columns:222px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:1rem}
+.zb-cats,.zb-search,.zb-card.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.zb-cats{padding:8px;font-size:.88rem}
+.zb-cats summary,.zb-cats a{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:var(--ink);padding:9px 10px;line-height:1.35;border-radius:9px;overflow-wrap:anywhere}
+.zb-cats summary::-webkit-details-marker{display:none}
+.zb-cats summary{font-weight:650;list-style:none}
+.zb-cats>summary{font-size:1.03rem;padding-block:12px}
+.zb-cats summary:after{content:'+';font-size:1.25rem;color:var(--link)}
+.zb-cats[open]>summary:after,.zb-cats details[open]>summary:after{content:'−'}
+.zb-cats details a{padding-left:20px}
+.zb-cats a:hover,.zb-cats summary:hover{background:var(--soft)}
+.zb-cats a[aria-current]{background:var(--primary);color:white;font-weight:650}
+.zb-search{display:flex;align-items:center;gap:16px;padding:9px 14px;scroll-margin-top:100px}
+.zb-search label{display:flex;align-items:center;gap:6px;cursor:pointer;margin:0;min-height:36px;color:var(--ink)}
+.zb-search input[type=radio]{width:18px;height:18px;min-height:0;appearance:auto;margin:0;accent-color:var(--primary);cursor:pointer}
+.zb-search input[type=search]{flex:1;min-width:0;margin:0;font-size:1rem;padding:.5rem .8rem}
+#zb-results h1{font-size:1.35rem;margin:17px 0 12px}
+#zb-results[aria-busy=true]{opacity:.65}
+#zb-results .pager{align-items:center;justify-content:center;gap:14px}
+.zb-grid,.grid.listings:has(.zb-card){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.zb-card.card{padding:13px;margin:0;min-width:0;overflow-wrap:anywhere;container-type:inline-size}
+.zb-card+.zb-card:not(.zb-grid>*,.grid>*){margin-top:12px}
+.zb-top{display:grid;grid-template-columns:clamp(108px,31%,154px) minmax(0,1fr);gap:13px}
+.zb-image,.zb-light .avatar,.zb-light .zk-cover,.zb-image .avatar,.zb-image .zk-cover{width:100%;height:auto;aspect-ratio:1;float:none;margin:0;padding:0;border:0;border-radius:11px;object-fit:cover}
+button.zb-image{align-self:start;display:block;cursor:zoom-in;overflow:hidden;background:var(--soft)}
+.zb-image>*{transition:transform .2s}
+.zb-image:hover>*{transform:scale(1.045)}
+.zb-text h3{font-size:1.02rem;line-height:1.24;margin:0 0 4px;min-height:2.48em}
+.zb-text h3 a{color:var(--ink)}
+.zb-text strong{display:block;font-size:.84rem;color:var(--link)}
+.zb-card .zb-summary{font-size:.875rem;line-height:1.42;color:var(--muted);margin:4px 0 0;min-height:4.26em;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.zb-card .zb-summary.expanded{display:block;overflow:visible}
+.zb-text{padding-bottom:23px;position:relative}
+.zb-more[hidden]{display:none}
+button.zb-more{position:absolute;bottom:0;left:0;width:auto;min-height:22px;background:none;border:none;color:var(--link);font-size:.83rem;padding:0}
+.zb-tags{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:5px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;min-height:40px}
+.zb-tags .badge{margin:0;padding:3px 8px;text-align:center;white-space:normal;max-width:100%;font-size:.73rem}
+.zb-light{padding:0;border:none;border-radius:15px;width:min(88vw,78vh,680px);background:var(--panel);overflow:hidden}
+.zb-light::backdrop{background:#070c1cdb}
+.zb-light button{position:absolute;top:10px;right:10px;border-radius:50%;width:44px;height:44px;background:#101827dd;color:white;font-size:1.6rem}
+.zb-light .avatar{object-fit:contain;font-size:5rem}
+@media(max-width:1060px){.zb-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .zb-layout,.grid.listings:has(.zb-card){grid-template-columns:minmax(0,1fr);gap:10px}
+ .zb-cats{padding:3px 8px}
+ .zb-cats>summary{padding-block:8px}
+ .zb-search{flex-wrap:wrap;padding:6px 11px 10px;gap:4px 20px}
+ .zb-search input[type=search]{flex-basis:100%}
+}
+@container(max-width:360px){.zb-top{grid-template-columns:31% minmax(0,1fr);gap:10px}.zb-text h3{font-size:.95rem}}
+.zb-grid>.zb-card,.grid.listings>.zb-card{display:flex;flex-direction:column;align-self:stretch}
+.zb-card>.zb-top{flex:1}
+.zb-image .avatar.photo{display:block}

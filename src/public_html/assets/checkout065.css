@@ -1,0 +1,7 @@
+#x64{overflow-wrap:anywhere;max-width:700px;margin:1rem auto;padding:clamp(14px,3vw,30px)}
+#x64 [hidden]{display:none!important}
+#x64 button,#x64 label{margin:.45rem .35rem .45rem 0}
+#x64 #recipient,#x64 #tx64:not(:empty){background:var(--soft);color:var(--link);padding:12px;border-radius:10px;font: .9rem/1.6 monospace;word-break:break-all}
+#x64 #status64:not(:empty){padding:12px;border-left:3px solid var(--primary);margin-top:1rem}
+#x64 input,#x64 select{min-width:0;max-width:100%}
+#x64 h2{margin-top:0}

@@ -1,0 +1,16 @@
+#filter76{display:flex;align-items:end;gap:12px;flex-wrap:wrap;scroll-margin-top:90px}
+#filter76 label{flex:1 1 130px;min-width:0;margin:0}
+#filter76 label:first-of-type{flex:2 1 255px}
+#filter76 :is(input,select){width:100%;min-width:0}
+#filter76 button,#filter76 a{width:auto;margin:0;align-self:end}
+#filter76 a{padding:10px}
+#results76 .card{overflow-wrap:anywhere}
+#results76 details{margin-block:12px}
+#status76{display:block;margin-top:.5rem}
+
+.job761{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-block:12px}
+.job761 form.inline,.job761 button,.job761 a{margin:0;width:auto;max-width:100%}
+.job761 summary{cursor:pointer;font-weight:650;color:light-dark(#a52a29,#ffa5a5)}
+.job761 .trash761[open]{flex-basis:100%;padding:12px;border:1px solid currentColor;border-radius:10px}
+.job761 .trash761[open] form{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.job761 .trash761 button{color:white;background:#a52a29}

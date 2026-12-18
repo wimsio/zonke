@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /setup/
+Disallow: /public/setup/
+Disallow: /bin/
+Disallow: /config/
+Disallow: /storage/
+Disallow: /database/
+Disallow: /app/
+Sitemap: https://zonke.me/sitemap.php

@@ -1,0 +1,90 @@
+.trust71 {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2em;
+    padding: .23em .7em;
+    font: 700 .76rem/1.4 system-ui,sans-serif;
+    vertical-align: middle;
+    margin: .25rem .4rem .25rem 0;
+    white-space: nowrap
+}
+
+.yes71 {
+    color: #08573e;
+    background: #d5faec
+}
+
+.no71 {
+    color: #814408;
+    background: #fff0d1
+}
+
+.bar71,.photo71 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1rem 0
+}
+
+.bar71 a,.bar71 summary {
+    font-size: .88rem;
+    color: inherit;
+    cursor: pointer;
+    font-weight: 600
+}
+
+.bar71 details[open] {
+    flex-basis: 100%
+}
+
+.bar71 .photo71 {
+    padding: 16px;
+    border: 1px solid currentColor;
+    border-radius: 12px
+}
+
+.photo71>div:last-child {
+    flex: 1 1 210px;
+    min-width: 0
+}
+
+.photo71 .avatar {
+    display: grid;
+    place-items: center;
+    background: #08795e;
+    color: white;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    font-size: 2rem;
+    object-fit: cover
+}
+
+.photo71 form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: .6rem 0
+}
+
+.photo71 input {
+    max-width: 100%;
+    min-width: 0
+}
+
+.bar71 .photo71 button {
+    border-radius: 8px;
+    background: var(--accent,#08795e);
+    color: white;
+    padding: .6rem 1rem;
+    cursor: pointer
+}
+
+.mini71 {
+    width: 30%;
+    height: 55%;
+    object-fit: cover;
+    border-radius: inherit
+}
